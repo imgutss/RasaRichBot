@@ -719,7 +719,13 @@ body.hxo{overflow:hidden}
 .hx-ic{width:46px;height:46px;border-radius:16px;color:var(--hc);background:color-mix(in srgb,var(--tx) 7%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tx) 22%,transparent),0 14px 20px -10px #000}
 .hx-t b{font-weight:700;font-size:14px}
 .hx-ft button{background:transparent;border-radius:16px;box-shadow:0 3px 0 color-mix(in srgb,var(--tx) 8%,transparent)}
-.hx-hd h2{font-size:22px;font-weight:700;letter-spacing:-.02em}#hx .ic{stroke-width:1.5}</style><style>#fab{display:none!important}</style></head>
+.hx-hd h2{font-size:22px;font-weight:700;letter-spacing:-.02em}#hx .ic{stroke-width:1.5}</style><style>#fab{display:none!important}</style><style>/* publish */
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.stp{flex:1;text-align:center;font-size:11.5px;color:var(--mu)}
+.stp i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--s3);font-style:normal;font-weight:800;transition:.3s}
+.stp.on i{background:linear-gradient(135deg,var(--mint),var(--cy));color:var(--ink);box-shadow:0 0 14px color-mix(in srgb,var(--mint) 50%,transparent)}.stp.on{color:var(--tx)}.stp.done i{background:color-mix(in srgb,var(--mint) 25%,var(--s3));color:var(--mint)}
+.pbox{padding:18px}
+</style></head>
 <body data-view="home" class="mn">
 
 <!-- ═══ Clean 60fps Canvas Motion-Graphic Intro ═══ -->
@@ -1927,10 +1933,10 @@ function buildBotCode(kind){
   if(kind==='grammy')return "import { Bot } from 'grammy';\nconst bot = new Bot(process.env.BOT_TOKEN!);\nawait bot.api.raw.sendRichMessage("+JSON.stringify(payload,null,2)+");";
   return "export default {\n  async fetch(req, env) {\n    const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendRichMessage`, {\n      method: 'POST', headers: { 'content-type': 'application/json' },\n      body: JSON.stringify("+JSON.stringify(payload)+")\n    });\n    return new Response(await res.text(), { headers: { 'content-type': 'application/json' } });\n  }\n};";
 }
-function paintPub(){
+function paintCodeExport(){
   var box=$('#pubBox');if(!box)return;
   var code=buildBotCode(EXP_TAB);
-  box.innerHTML='<div class="card" style="margin-bottom:12px"><h2>📤 انتشار واقعی</h2><p style="font-size:12px;color:var(--mu)">پیام را به پیوی خودت یا یکی از کانال‌های متصل بفرست.</p><div class="row"><select class="fld grow" id="realTarget"><option value="self">پیوی خودم</option>'+S.channels.map(function(c){return '<option value="'+qa(c.chat)+'">'+esc(c.title||c.chat)+'</option>'}).join('')+'</select><button class="btn pri" id="realPublish">انتشار</button></div><div id="realResult" style="margin-top:8px;font-size:12px"></div></div><div class="card"><h2>🚀 انتشار و ربات آماده (Bot-in-a-Box)</h2><p style="color:var(--mu);font-size:13px">خروجی استاندارد Bot API 10.5 بدون نیاز به سرور رِسا — روی کلادفلر ورکر، پایتون یا ربات خودت مستقیم اجرا کن:</p>'+
+  box.innerHTML='<button class="btn" data-rpub="backcode" style="margin-bottom:12px">بازگشت به انتشار</button><div class="card"><h2>🚀 انتشار و ربات آماده (Bot-in-a-Box)</h2><p style="color:var(--mu);font-size:13px">خروجی استاندارد Bot API 10.5 بدون نیاز به سرور رِسا — روی کلادفلر ورکر، پایتون یا ربات خودت مستقیم اجرا کن:</p>'+
     '<div class="seg" id="expTabs" style="margin-bottom:10px;flex-wrap:wrap">'+
     [['worker','CF Worker'],['python','Python'],['grammy','grammY TS'],['curl','cURL'],['json','JSON']].map(function(t){return '<button type="button" class="'+(EXP_TAB===t[0]?'on':'')+'" data-xt="'+t[0]+'">'+t[1]+'</button>'}).join('')+
     '</div><pre class="rx-json" id="expOut" dir="ltr">'+esc(code)+'</pre>'+
@@ -1938,14 +1944,32 @@ function paintPub(){
     '<div class="card" style="margin-top:12px"><h3>📡 مقصدهای ذخیره‌شده</h3>'+
     (S.channels.map(function(c){return '<div class="opt"><span class="ti" style="color:var(--mint)">'+ic('channel',18)+'</span><div class="grow"><b>'+esc(c.title)+'</b><small dir="ltr">'+esc(c.chat)+'</small></div><button type="button" class="btn" data-usech="'+qa(c.chat)+'">انتخاب</button></div>'}).join(''))+
     '<button type="button" class="btn" style="width:100%;margin-top:6px" id="goConnBtn">مدیریت کانال‌ها</button></div>';
-  $('#realPublish').onclick=publishReal;
-  $('#expTabs').onclick=function(e){var b=e.target.closest('[data-xt]');if(b){EXP_TAB=b.dataset.xt;paintPub()}};
+  $('#expTabs').onclick=function(e){var b=e.target.closest('[data-xt]');if(b){EXP_TAB=b.dataset.xt;paintCodeExport()}};
   $('#expCopy').onclick=function(){copyText($('#expOut').textContent,'کد ربات کپی شد ✓')};
   $('#expDl').onclick=function(){var ex={worker:'worker.js',python:'bot.py',grammy:'bot.ts',curl:'send.sh',json:'rasa-message.json'}[EXP_TAB];saveFile(ex,$('#expOut').textContent)};
   $('#expHtml').onclick=function(){copyText(ser(D.blocks,true),'HTML پیام کپی شد ✓')};
   $('#goConnBtn').onclick=function(){setView('conn')};
   $$('[data-usech]',box).forEach(function(b){b.onclick=function(){if(window.RasaStudioOpt)window.RasaStudioOpt.chat=b.dataset.usech;paintPub();toast('مقصد روی '+b.dataset.usech+' تنظیم شد')}});
 }
+
+var RasaPublish={step:1,target:null,html:'',ver:-1,busy:false,error:'',result:null,unsigned:false};
+function paintPub(){
+ var box=$('#pubBox');if(!box)return;var p=RasaPublish,st=p.step,labels=['پیام آماده است','انتخاب مقصد','بررسی نهایی','انتشار'];
+ var h='<div class="steps">'+labels.map(function(t,i){return '<div class="stp'+(st===i+1?' on':st>i+1?' done':'')+'"><i>'+(st>i+1?'✓':dg(i+1))+'</i>'+t+'</div>'}).join('')+'</div><div class="card pbox">';
+ if(st===1){h+='<button class="btn" data-rpub="code" style="margin-bottom:14px">خروجی کد پیشرفته</button><br>';h+=hasContent()?'<b>'+dg(D.blocks.length)+' بلوک آمادهٔ رندر نهایی است</b><p style="color:var(--mu)">پیام از سرور رسا رندر می‌شود؛ سپس مقصد و پیش‌نمایش نهایی را بررسی می‌کنی.</p>'+(!window.RasaBackend.online?'<div class="vd bad">برای انتشار، مینی‌اپ را از داخل ربات رسا باز کن.</div>':'')+'<button class="btn pri" data-rpub="render" style="width:100%;margin-top:10px" '+(p.busy?'disabled':'')+'>'+(p.busy?'در حال رندر…':'رندر نهایی و ادامه')+'</button>':'<div class="empty"><b>پیامی برای انتشار نیست</b><button class="btn pri" data-rpub="build">رفتن به ساخت</button></div>'}
+ else if(st===2){var dest=[{chat:String(window.RasaBackend.uid||''),title:'پیوی خودم',self:true}].concat(S.channels||[]);h+='<b>انتخاب مقصد انتشار</b><div style="margin-top:10px">'+dest.filter(function(c){return c.chat}).map(function(c){return '<button type="button" class="opt'+(p.target&&String(p.target.chat)===String(c.chat)?' on':'')+'" data-rpub="pick" data-chat="'+qa(String(c.chat))+'"><span class="ti" style="color:var(--mint)">'+ic(c.self?'users':'channel',22)+'</span><span class="grow"><b>'+esc(c.title||'کانال')+'</b><small>'+(c.self?'ارسال به پیوی':esc(c.username?'@'+c.username:String(c.chat)))+'</small></span></button>'}).join('')+'</div><button class="btn" data-rpub="conn">📡 مدیریت اتصالات کانال</button><div class="row" style="margin-top:14px"><button class="btn" data-rpub="s1">بازگشت</button><button class="btn pri grow" data-rpub="s3" '+(p.target?'':'disabled')+'>ادامه</button></div>'}
+ else if(st===3){h+='<b>مرور نهایی</b><div class="pvhost" style="margin:12px 0" id="rpubPreview">'+pvHtml()+'</div><div class="opt on"><span class="ti" style="color:var(--mint)">'+ic('channel',22)+'</span><span><b>'+esc(p.target?p.target.title:'')+'</b><small>مقصد انتشار</small></span></div><label style="display:flex;align-items:center;gap:6px;margin:12px 0;font-size:12px"><input type="checkbox" id="rpubUnsigned" '+(p.unsigned?'checked':'')+'> انتشار بدون امضای رسا</label><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn" data-rpub="s2">بازگشت</button><button class="btn pri grow" data-rpub="go" '+(p.busy?'disabled':'')+'>'+ic('send',18)+(p.busy?'در حال انتشار…':'انتشار پیام')+'</button><button class="btn" data-rpub="sched">⏰ زمان‌بندی</button></div>'}
+ else {var r=p.result||{};h+=r.ok?'<div class="succ"><div class="ck">'+ic('check',36)+'</div><b style="font-size:18px">منتشر شد!</b><p style="color:var(--mu)">پیامت در «'+esc(p.target.title)+'» منتشر شد.</p>'+(r.link?'<a class="btn pri" href="'+qa(r.link)+'" target="_blank" rel="noopener">مشاهده پیام</a> ':'')+'<button class="btn" data-rpub="again">پیام دیگر</button></div>':'<div class="vd bad"><b>منتشر نشد</b><br>'+esc(r.error||'خطای ناشناخته')+'</div><button class="btn pri" data-rpub="s3">تلاش دوباره</button>'}
+ if(p.error)h+='<div class="vd bad" role="alert" style="margin-top:10px">'+esc(p.error)+'</div>';box.innerHTML=h+'</div>';
+ var chk=$('#rpubUnsigned');if(chk)chk.onchange=function(){p.unsigned=this.checked};
+}
+$('#pubBox').addEventListener('click',async function(e){var b=e.target.closest('[data-rpub]');if(!b)return;var a=b.dataset.rpub,p=RasaPublish;if(p.busy)return;p.error='';
+ if(a==='code'){paintCodeExport();return}if(a==='backcode'){paintPub();return}if(a==='build'){setView('build');return}if(a==='conn'){setView('conn');return}if(a==='sched'){window.RasaBackend.target=String(p.target.chat);setView('schedule');return}
+ if(a==='pick'){var list=[{chat:String(window.RasaBackend.uid||''),title:'پیوی خودم'}].concat(S.channels||[]);p.target=list.find(function(c){return String(c.chat)===b.dataset.chat})||null;paintPub();return}
+ if(a==='s1'||a==='s2'||a==='s3'){p.step=+a[1];paintPub();return}if(a==='again'){RasaPublish={step:1,target:null,html:'',ver:-1,busy:false,error:'',result:null,unsigned:false};newDoc();setView('build');return}
+ if(a==='render'){p.busy=true;paintPub();try{var html=await resolveMedia(ser(D.blocks,true));if(/<tg-emoji\b|tg:\/\/emoji\?id=/i.test(html))throw Error('اموجی پرمیوم موقتاً قفل است');var r=await rasaApi('/api/render',{rich_v2:true,text:html});if(!r.ok)throw Error(r.error||'رندر ناموفق بود');p.html=r.html;p.ver=D.ver;var ctx=await rasaApi('/api/context');if(ctx.ok){S.channels=ctx.channels||[];window.RasaBackend.channels=S.channels}p.step=2}catch(err){p.error=err.message||'رندر ناموفق بود'}finally{p.busy=false;paintPub()}return}
+ if(a==='go'){if(!p.target){p.step=2;paintPub();return}p.busy=true;paintPub();try{if(p.ver!==D.ver){var html=await resolveMedia(ser(D.blocks,true));var r=await rasaApi('/api/render',{rich_v2:true,text:html});if(!r.ok)throw Error(r.error||'رندر ناموفق بود');p.html=r.html;p.ver=D.ver}var opt=window.RasaStudioOpt||{},extra=window.RasaStudio&&window.RasaStudio.apiBody?window.RasaStudio.apiBody():{};if(opt.eph||opt.thread||opt.effectId)throw Error('افکت، پیام موقت و تاپیک در این مسیر هنوز فعال نیست');window.RasaBackend.target=String(p.target.chat);var j=await rasaApi('/api/publish',{target:String(p.target.chat),rich:{html:p.html,strict:true,options:{disable_notification:!!opt.silent,protect_content:!!opt.protect,reply_markup:extra.reply_markup||undefined}},unsigned:p.unsigned});if(!j.ok||!j.message_id)throw Error(j.error||'تلگرام پیام را تأیید نکرد');p.result=j;p.step=4;hap('ok')}catch(err){p.result={ok:false,error:err.message||'ارسال ناموفق'};p.step=4;hap('err')}finally{p.busy=false;paintPub()}}
+});
 
 /* ── Channels, Brand, Schedule (Persian Calendar), AI BYOK & Cloner, Import, About ── */
 function paintConn(){
