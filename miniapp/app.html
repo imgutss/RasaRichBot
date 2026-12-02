@@ -2116,7 +2116,7 @@ $('#bPvDock').onclick=function(){
 $('#brand').onclick=function(){setView('home')};
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bSave').onclick=saveDraft;$('#fab').onclick=openAdd;
 $('#bUndo').innerHTML=ic('undo',17);$('#bRedo').innerHTML=ic('redo',17);$('#btnSearch').innerHTML=ic('search',18);
-$('#bPub').innerHTML=ic('send',17)+'خروجی و انتشار';$('#fab').innerHTML=ic('plus',19)+'افزودن بخش';
+$('#bPub').innerHTML=ic('send',17)+'خروجی و انتشار';$('#bPub').onclick=function(){hap('pick');setView('channels')};$('#fab').innerHTML=ic('plus',19)+'افزودن بخش';
 $('#btnMenu').innerHTML='<span class="hxb"><i></i><i></i><i></i></span>';$('#btnMenu').onclick=openHamburger;$('#btnTheme').innerHTML=ic('moon',18);
 $('#btnTheme').onclick=function(){var d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;$('#btnTheme').innerHTML=ic(n==='dark'?'moon':'sun',18);hap('pick')};
 
