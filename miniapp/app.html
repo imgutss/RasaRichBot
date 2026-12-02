@@ -707,7 +707,7 @@ a,[role=button]{touch-action:manipulation}
     <button class="btn" id="bSave"></button>
   </div>
   <div class="ws">
-    <div><div id="canvas"></div><textarea class="code hide" id="code" spellcheck="false" dir="ltr" aria-label="کد پیام"></textarea><div id="richPanel" class="hide"><details class="rx-live" id="rxLive" open><summary title="پیش‌نمایش زندهٔ پیام (همهٔ بخش‌ها)" aria-label="پیش‌نمایش زندهٔ پیام"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><i class="pvdot"></i></summary><div class="pvhost" id="pvR"></div></details><div id="rxTabs" role="tablist"><button type="button" data-rxt="a" class="on">ابزارهای اصلی</button><button type="button" data-rxt="b">ابزارهای ویژه</button></div><div id="richPanelA"></div><div id="richPanelB" class="hide"></div></div></div>
+    <div><div id="canvas"></div><textarea class="code hide" id="code" spellcheck="false" dir="ltr" aria-label="کد پیام"></textarea><div id="richPanel" class="hide"><details class="rx-live" id="rxLive"><summary title="پیش‌نمایش زندهٔ پیام (همهٔ بخش‌ها)" aria-label="پیش‌نمایش زندهٔ پیام"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><i class="pvdot"></i></summary><div class="pvhost" id="pvR"></div></details><div id="rxTabs" role="tablist"><button type="button" data-rxt="a" class="on">ابزارهای اصلی</button><button type="button" data-rxt="b">ابزارهای ویژه</button></div><div id="richPanelA"></div><div id="richPanelB" class="hide"></div></div></div>
     <aside class="aside m-only-not">
       <div class="pvhead"><span class="live"><i></i>زنده</span><span class="grow"></span><div class="seg dev"><button data-d="mob" class="on">موبایل</button><button data-d="desk">دسکتاپ</button></div></div>
       <div class="pvhost" id="pvA"></div>
@@ -1331,7 +1331,7 @@ var pvIdle=0;
 function paintPV(){var now=Date.now();clearTimeout(pvT2);
   if(now-pvIdle<300){pvT2=setTimeout(function(){pvIdle=Date.now();paintPV()},320-(now-pvIdle));return}
   pvIdle=now;cancelAnimationFrame(pvT);pvT=requestAnimationFrame(function(){var h=pvHtml(),sg=sigOf(),fresh=sg!==pvSig;pvSig=sg;
-  ['#pvA','#pvB'].forEach(function(s){var e=$(s);e.className='pvhost'+(DEV==='desk'?' desk':'');var ph=e.querySelector('.phone'),f=fresh;
+  ['#pvA','#pvB','#pvR'].forEach(function(s){var e=$(s);e.className='pvhost'+(DEV==='desk'?' desk':'');var ph=e.querySelector('.phone'),f=fresh;
     if(!ph){e.innerHTML=h;ph=e.querySelector('.phone');f=true}
     else{var t=document.createElement('div');t.innerHTML=h;ph.querySelector('.pn-b').classList.remove('fresh');ph.querySelector('.pn-b').innerHTML=t.querySelector('.pn-b').innerHTML}
     var pb=ph.querySelector('.pn-b');if(f){void pb.offsetWidth;pb.classList.add('fresh')}
