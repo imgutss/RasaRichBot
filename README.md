@@ -41,8 +41,12 @@
 ## ◉ نگاهی به رسا
 
 <div align="center">
-<img src="docs/assets/rasa-home-user.jpg" width="280" alt="نمای واقعی صفحهٔ اصلی رسا در مینی‌اپ" />
-<br /><sub>صفحهٔ اصلی مینی‌اپ رسا</sub>
+<table dir="rtl" width="100%">
+<tr>
+<td align="center" width="50%"><img src="docs/assets/rasa-home-user.jpg" width="100%" alt="صفحهٔ اصلی مینی‌اپ رسا" /><br /><sub>صفحهٔ اصلی</sub></td>
+<td align="center" width="50%"><img src="docs/assets/rasa-blocks-user.jpg" width="100%" alt="انتخاب بلوک و پیش‌نمایش جدول" /><br /><sub>انتخاب بلوک</sub></td>
+</tr>
+</table>
 </div>
 
 <br />
@@ -57,11 +61,6 @@
 - **دکمه‌های ریچ:** ساخت ردیف‌های دکمه، لینک و گزینه‌های مرتبط با پیام.
 - **پیش‌نمایش بخش‌ها:** تغییرات متن و تنظیمات را پیش از رفتن به مرحلهٔ انتشار بررسی کن.
 - **کنترل ویرایش:** افزودن، جابه‌جایی و حذف بلوک، به‌همراه بازگشت و تکرار تغییرات.
-
-<div align="center">
-<img src="docs/assets/rasa-blocks-user.jpg" width="280" alt="انتخاب بلوک‌های داده و پیش‌نمایش جدول در رسا" />
-<br /><sub>انتخاب بلوک‌ها و پیش‌نمایش هر بخش</sub>
-</div>
 
 ### 👁 پیش‌نمایش و خروجی
 
@@ -91,10 +90,13 @@
 <sub>بعضی ابزارها خروجی، پیش‌نمایش یا شبیه‌ساز می‌سازند؛ نام ابزار به‌تنهایی به معنی فعال‌بودن سرویس خارجی یا انتشار خودکار نیست.</sub>
 
 <div align="center">
-<img src="docs/assets/rasa-rich-tools-user.jpg" width="250" alt="ابزارها و نمونه‌های استودیوی ریچ رسا" />
-<img src="docs/assets/rasa-rich-sections-user.jpg" width="250" alt="مجموعه‌های ابزار استودیوی ریچ رسا" />
-<img src="docs/assets/rasa-rich-examples-user.jpg" width="250" alt="نمونه‌های قابلیت ریچ شامل جدول و دکمه در متن" />
-<br /><sub>ابزارها، مجموعه‌ها و نمونه‌های ریچ در مینی‌اپ</sub>
+<table dir="rtl" width="100%">
+<tr>
+<td align="center" width="33%"><img src="docs/assets/rasa-rich-tools-user.jpg" width="100%" alt="ابزارهای ریچ رسا" /><br /><sub>ابزارها</sub></td>
+<td align="center" width="33%"><img src="docs/assets/rasa-rich-sections-user.jpg" width="100%" alt="مجموعه‌های استودیوی ریچ" /><br /><sub>مجموعه‌ها</sub></td>
+<td align="center" width="33%"><img src="docs/assets/rasa-rich-examples-user.jpg" width="100%" alt="نمونه‌های ریچ" /><br /><sub>نمونه‌ها</sub></td>
+</tr>
+</table>
 </div>
 
 <br />
