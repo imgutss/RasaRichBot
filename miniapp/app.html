@@ -685,7 +685,8 @@ a,[role=button]{touch-action:manipulation}
 .rx-kbe{margin-top:10px;padding:12px;border-radius:16px;background:var(--s2);border:1px solid var(--ln)}
 #rxTabs{display:flex;gap:6px;margin:0 0 10px;padding:4px;border-radius:14px;background:var(--s2);border:1px solid var(--ln)}#rxTabs button{flex:1;padding:9px 10px;border-radius:11px;border:0;background:transparent;color:var(--mu);font:700 13px var(--f);cursor:pointer}#rxTabs button.on{background:var(--s3);color:var(--tx);box-shadow:var(--hi)}
 .rx-live{margin:0 0 10px;border-radius:16px;background:var(--s2);border:1px solid var(--ln);overflow:hidden}.rx-live>summary{padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer;list-style:none}.rx-live>summary::-webkit-details-marker{display:none}.rx-live .pvhost{padding:0 8px 10px}
-</style></head>
+
+@media(max-width:939px){.ws{grid-template-columns:minmax(0,1fr)}.ws>div,#richPanel,#richPanelA,#richPanelB{min-width:0;max-width:100%}#richPanel .row,#richPanel .mini{flex-wrap:wrap}#richPanel .row>*{min-width:0;max-width:100%}#richPanel .card{min-width:0;overflow-wrap:anywhere}}</style></head>
 <body data-view="home">
 <noscript><div style="position:fixed;inset:0;z-index:9999;background:#0b0e14;color:#eef2f7;font:14px Tahoma;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;line-height:2">جاوااسکریپت در دسترس نیست یا صفحه کامل بار نشده.<br>ربات را ببند و دوباره باز کن.</div></noscript>
 <header class="top">
@@ -6589,7 +6590,7 @@ function mountFlowSec(W){
  W.innerHTML=
  '<div class="card" style="padding:14px;margin-bottom:10px"><h3>📱 QR گرافیکی برند (۱۰۰٪ آفلاین و بدون کتابخانه خارجی)</h3>'+
  '<input class="fld" id="qrTxt" dir="ltr" value="https://t.me/RasaChannel?start=vip" placeholder="لینک یا متن QR">'+
- '<div class="row" style="margin:8px 0"><input class="fld grow" id="qrBadge" value="RASA" dir="ltr" placeholder="نشان وسط QR"><input type="color" id="qrFg" value="#04120E" title="رنگ"><input type="color" id="qrBg" value="#3DF2C0" title="پس‌زمینه"></div>'+
+ '<div class="row" style="margin:8px 0"><input class="fld grow" id="qrBadge" value="" dir="ltr" placeholder="نشان QR برای خوانایی غیرفعال است" disabled><input type="color" id="qrFg" value="#04120E" title="رنگ"><input type="color" id="qrBg" value="#3DF2C0" title="پس‌زمینه"></div>'+
  '<div id="qrOut" style="display:grid;place-items:center;padding:12px;background:var(--s2);border-radius:14px"></div>'+
  '<div class="row" style="margin-top:8px"><button type="button" class="btn pri grow" id="qrDl">دانلود SVG</button><button type="button" class="btn grow" id="qrAdd">+ درج به‌عنوان کارت عکس</button></div></div>'+
 
@@ -6700,7 +6701,7 @@ function mountManageSec(W){
  W.querySelectorAll('[data-jd]').forEach(function(b){b.onclick=function(){CAL_SEL=+b.dataset.jd;mountManageSec(W)}});
  GB('calAdd').onclick=function(){
   var note=GB('calNote').value.trim()||((D.blocks[0]&&D.blocks[0].t)||'پست زمان‌بندی‌شده').slice(0,40);
-  S.schedule.push({date:selKey,note:note,html:R.ser(D.blocks,true)});saveStore('rasa_sched_v1',S.schedule);mountManageSec(W);R.toast('در تقویم شمسی ثبت شد ✓');
+  S.schedule.push({date:selKey,note:note,html:R.ser(D.blocks,true)});saveStore('rasa_sched_v1',S.schedule);mountManageSec(W);R.toast('در تقویم محلی ثبت شد؛ انتشار خودکار فعال نیست');
  };
  W.querySelectorAll('[data-hist]').forEach(function(b){b.onclick=function(){var h=S.history[+b.dataset.hist];if(h){D.blocks=R.parseAny(h.html);R.setMode('visual');R.renderCanvas();R.toast('نسخهٔ قدیمی بازگردانی شد ✓')}}});
 }
@@ -6748,7 +6749,7 @@ function mountCloneSec(W){
  '<button type="button" class="btn pri full" id="clRun" style="margin-top:8px">تبدیل به بلوک‌های فضایی و باز کردن بوم</button></div>'+
 
  '<div class="card" style="padding:14px"><h3>🧠 دستیار هوشمند شخصی (BYOK — کلید فقط روی دستگاه خودت)</h3>'+
- '<p style="font-size:12px;color:var(--mu)">در صورت تمایل آدرس API سازگار با OpenAI (مثل Groq / OpenRouter / Ollama) و کلیدت را بزن؛ بدون کلید هم حالت آفلاین آماده است.</p>'+
+ '<p style="font-size:12px;color:var(--mu)">در صورت تمایل آدرس API سازگار با OpenAI (مثل Groq / OpenRouter / Ollama) و کلیدت را بزن؛ بدون کلید، از هوش مصنوعی رسا استفاده می‌شود.</p>'+
  '<input class="fld" id="aiUrl" dir="ltr" value="'+qa(S.ai.url)+'" style="margin-bottom:6px" placeholder="API Endpoint URL">'+
  '<div class="row" style="margin-bottom:6px"><input class="fld grow" id="aiMod" dir="ltr" value="'+qa(S.ai.model)+'" placeholder="Model name"><input class="fld grow" id="aiKey" type="password" dir="ltr" value="'+qa(S.ai.key)+'" placeholder="API Key (اختیاری)"></div>'+
  '<textarea class="fld" id="aiPrompt" rows="2" placeholder="دستور به هوش مصنوعی (مثلاً: این متن را به یک پست کانال با ۳ نکته تبدیل کن)"></textarea>'+
