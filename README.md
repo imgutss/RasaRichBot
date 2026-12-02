@@ -28,12 +28,12 @@
 رِسا فقط یک ویرایشگر متن نیست؛ **یک مسیر کامل برای ساخت، پیش‌نمایش و انتشار** است. مینی‌اپ فارسی، ابزارهای اصلی رسا و استودیوی ریچ پیشرفته کنار هم قرار گرفته‌اند تا ساخت پست از ایده تا انتشار در یک جا انجام شود.
 
 <table dir="rtl">
-<tr><th align="right">🧱 بوم فضایی</th><th align="right">👁 پیش‌نمایش زنده</th></tr>
-<tr><td align="right">پست را با بلوک‌های قابل ویرایش و جابه‌جایی بچین؛ بدون اینکه مجبور باشی از صفر HTML بنویسی.</td><td align="right">تغییر هر بخش را ببین و نمای موبایل یا دسکتاپ و فضای کانال، گروه یا پیوی را بررسی کن.</td></tr>
-<tr><th align="right">✦ ریچ + HTML</th><th align="right">↗ انتشار واقعی</th></tr>
-<tr><td align="right">ابزارهای پیشرفتهٔ ریچ در کنار ویرایشگر HTML، نه در یک محصول جداگانه.</td><td align="right">رندر نهایی، انتخاب مقصد، مرور پست و ارسال به پیوی خودت یا کانال متصل.</td></tr>
-<tr><th align="right">◷ پیش‌نویس و زمان‌بندی</th><th align="right">◈ ابزارهای رسا</th></tr>
-<tr><td align="right">ایده‌ها را ذخیره کن و از مسیر زمان‌بندی رسا برای برنامه‌ریزی استفاده کن.</td><td align="right">قالب‌های تعاملی، برند، اتصال کانال، واردات، هوش مصنوعی و نسخهٔ اختصاصی.</td></tr>
+<tr dir="rtl"><th dir="rtl" align="right">🧱 بوم فضایی</th><th dir="rtl" align="right">👁 پیش‌نمایش زنده</th></tr>
+<tr dir="rtl"><td dir="rtl" align="right">پست را با بلوک‌های قابل ویرایش و جابه‌جایی بچین؛ بدون اینکه مجبور باشی از صفر HTML بنویسی.</td><td dir="rtl" align="right">تغییر هر بخش را ببین و نمای موبایل یا دسکتاپ و فضای کانال، گروه یا پیوی را بررسی کن.</td></tr>
+<tr dir="rtl"><th dir="rtl" align="right">✦ ریچ + HTML</th><th dir="rtl" align="right">↗ انتشار واقعی</th></tr>
+<tr dir="rtl"><td dir="rtl" align="right">ابزارهای پیشرفتهٔ ریچ در کنار ویرایشگر HTML، نه در یک محصول جداگانه.</td><td dir="rtl" align="right">رندر نهایی، انتخاب مقصد، مرور پست و ارسال به پیوی خودت یا کانال متصل.</td></tr>
+<tr dir="rtl"><th dir="rtl" align="right">◷ پیش‌نویس و زمان‌بندی</th><th dir="rtl" align="right">◈ ابزارهای رسا</th></tr>
+<tr dir="rtl"><td dir="rtl" align="right">ایده‌ها را ذخیره کن و از مسیر زمان‌بندی رسا برای برنامه‌ریزی استفاده کن.</td><td dir="rtl" align="right">قالب‌های تعاملی، برند، اتصال کانال، واردات، هوش مصنوعی و نسخهٔ اختصاصی.</td></tr>
 </table>
 
 <br />
@@ -42,9 +42,9 @@
 
 <div align="center">
 <table dir="rtl" width="100%">
-<tr>
-<td align="center" width="50%"><img src="docs/assets/rasa-home-user.jpg" width="100%" alt="صفحهٔ اصلی مینی‌اپ رسا" /><br /><sub>صفحهٔ اصلی</sub></td>
-<td align="center" width="50%"><img src="docs/assets/rasa-blocks-user.jpg" width="100%" alt="انتخاب بلوک و پیش‌نمایش جدول" /><br /><sub>انتخاب بلوک</sub></td>
+<tr dir="rtl">
+<td dir="rtl" align="center" width="50%"><img src="docs/assets/rasa-home-user.jpg" width="100%" alt="صفحهٔ اصلی مینی‌اپ رسا" /><br /><sub>صفحهٔ اصلی</sub></td>
+<td dir="rtl" align="center" width="50%"><img src="docs/assets/rasa-blocks-user.jpg" width="100%" alt="انتخاب بلوک و پیش‌نمایش جدول" /><br /><sub>انتخاب بلوک</sub></td>
 </tr>
 </table>
 </div>
@@ -76,25 +76,25 @@
 هشت مجموعهٔ ابزار، کنار همان بومی که پستت را در آن می‌سازی:
 
 <table dir="rtl">
-<tr><th align="right">مجموعه</th><th align="right">چه کاری برایت انجام می‌دهد؟</th></tr>
-<tr><td align="right"><b>۰۱ · متن و تایپوگرافی</b></td><td align="right">ویرایش فارسی، سبک‌های متنی، مورس، اثر انگشت متنی و بیلبورد بریل.</td></tr>
-<tr><td align="right"><b>۰۲ · بلوک‌های پیشرفته</b></td><td align="right">محتوای چندعمقی، ابزار جدول، تقسیم متن بلند و خروجی Telegraph.</td></tr>
-<tr><td align="right"><b>۰۳ · طراحی گرافیک</b></td><td align="right">ساخت کارت تصویری، قالب‌های گرافیکی و ابزارهای سادهٔ ویرایش تصویر.</td></tr>
-<tr><td align="right"><b>۰۴ · صدا و ویس</b></td><td align="right">ابزار ضبط، نمایش موج صدا و آماده‌سازی خروجی صوتی در مرورگر.</td></tr>
-<tr><td align="right"><b>۰۵ · لینک، QR و فلو</b></td><td align="right">ساخت QR واقعی، لینک عمیق، ابزار دکمه و طراحی سناریوی تعاملی.</td></tr>
-<tr><td align="right"><b>۰۶ · برند و مدیریت</b></td><td align="right">بازرس خوانایی، پیش‌نمایش اعلان، تاریخچه و تقویم محلی شمسی.</td></tr>
-<tr><td align="right"><b>۰۷ · آزمایشگاه ریچ</b></td><td align="right">نمونه‌ها و ابزارهای بررسی قابلیت‌های Bot API و خروجی کد.</td></tr>
-<tr><td align="right"><b>۰۸ · بازیابی و AI</b></td><td align="right">واردکردن ساختار محتوا به بوم و ابزارهای کمک‌نویس هوش مصنوعی.</td></tr>
+<tr dir="rtl"><th dir="rtl" align="right">مجموعه</th><th dir="rtl" align="right">چه کاری برایت انجام می‌دهد؟</th></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۱ · متن و تایپوگرافی</b></td><td dir="rtl" align="right">ویرایش فارسی، سبک‌های متنی، مورس، اثر انگشت متنی و بیلبورد بریل.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۲ · بلوک‌های پیشرفته</b></td><td dir="rtl" align="right">محتوای چندعمقی، ابزار جدول، تقسیم متن بلند و خروجی Telegraph.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۳ · طراحی گرافیک</b></td><td dir="rtl" align="right">ساخت کارت تصویری، قالب‌های گرافیکی و ابزارهای سادهٔ ویرایش تصویر.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۴ · صدا و ویس</b></td><td dir="rtl" align="right">ابزار ضبط، نمایش موج صدا و آماده‌سازی خروجی صوتی در مرورگر.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۵ · لینک، QR و فلو</b></td><td dir="rtl" align="right">ساخت QR واقعی، لینک عمیق، ابزار دکمه و طراحی سناریوی تعاملی.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۶ · برند و مدیریت</b></td><td dir="rtl" align="right">بازرس خوانایی، پیش‌نمایش اعلان، تاریخچه و تقویم محلی شمسی.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۷ · آزمایشگاه ریچ</b></td><td dir="rtl" align="right">نمونه‌ها و ابزارهای بررسی قابلیت‌های Bot API و خروجی کد.</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><b>۰۸ · بازیابی و AI</b></td><td dir="rtl" align="right">واردکردن ساختار محتوا به بوم و ابزارهای کمک‌نویس هوش مصنوعی.</td></tr>
 </table>
 
 <sub>بعضی ابزارها خروجی، پیش‌نمایش یا شبیه‌ساز می‌سازند؛ نام ابزار به‌تنهایی به معنی فعال‌بودن سرویس خارجی یا انتشار خودکار نیست.</sub>
 
 <div align="center">
 <table dir="rtl" width="100%">
-<tr>
-<td align="center" width="33%"><img src="docs/assets/rasa-rich-tools-user.jpg" width="100%" alt="ابزارهای ریچ رسا" /><br /><sub>ابزارها</sub></td>
-<td align="center" width="33%"><img src="docs/assets/rasa-rich-sections-user.jpg" width="100%" alt="مجموعه‌های استودیوی ریچ" /><br /><sub>مجموعه‌ها</sub></td>
-<td align="center" width="33%"><img src="docs/assets/rasa-rich-examples-user.jpg" width="100%" alt="نمونه‌های ریچ" /><br /><sub>نمونه‌ها</sub></td>
+<tr dir="rtl">
+<td dir="rtl" align="center" width="33%"><img src="docs/assets/rasa-rich-tools-user.jpg" width="100%" alt="ابزارهای ریچ رسا" /><br /><sub>ابزارها</sub></td>
+<td dir="rtl" align="center" width="33%"><img src="docs/assets/rasa-rich-sections-user.jpg" width="100%" alt="مجموعه‌های استودیوی ریچ" /><br /><sub>مجموعه‌ها</sub></td>
+<td dir="rtl" align="center" width="33%"><img src="docs/assets/rasa-rich-examples-user.jpg" width="100%" alt="نمونه‌های ریچ" /><br /><sub>نمونه‌ها</sub></td>
 </tr>
 </table>
 </div>
@@ -123,7 +123,7 @@
 
 ابزارهای AI برای کمک به تولید یا بازسازی محتوا در دسترس‌اند؛ بسته به تنظیمات می‌توان از سرویس متصل یا Workers AI استفاده کرد. بخش نسخهٔ اختصاصی و پل MCP مسیر جداگانه‌ای برای کار با ورکر و ابزارهای شخصی ارائه می‌دهد.
 
-> **وضعیت فعلی:** اموجی پرمیوم موقتاً قفل است. تعامل واقعی تمام قالب‌ها و همهٔ کلاینت‌های تلگرام تأیید نشده؛ برای دوز، پست‌های ساخته‌شده پیش از فعال‌شدن بازی باید دوباره منتشر شوند.
+> 🔒 **اموجی پرمیوم** موقتاً قفل است.
 
 <br />
 
@@ -172,15 +172,15 @@ flowchart TB
 ### ⌁ مسیرهای اصلی
 
 <table dir="rtl">
-<tr><th align="right">مسیر</th><th align="right">نقش</th></tr>
-<tr><td align="right"><code dir="ltr">GET /app</code></td><td align="right">رابط مینی‌اپ؛ بوم، پیش‌نمایش و استودیوی ریچ</td></tr>
-<tr><td align="right"><code dir="ltr">GET /rasa-tools-v2</code></td><td align="right">ابزارهای اصلی رسا در محیط یکپارچهٔ مینی‌اپ</td></tr>
-<tr><td align="right"><code dir="ltr">/api/session · /api/context</code></td><td align="right">نشست و اطلاعات اولیهٔ حساب</td></tr>
-<tr><td align="right"><code dir="ltr">/api/render · /api/publish</code></td><td align="right">آماده‌سازی و انتشار پیام</td></tr>
-<tr><td align="right"><code dir="ltr">/api/media/upload · /api/draft/*</code></td><td align="right">آماده‌سازی رسانه و پیش‌نویس‌ها</td></tr>
-<tr><td align="right"><code dir="ltr">/api/channel/* · /api/schedule/*</code></td><td align="right">اتصال مقصد و مدیریت زمان‌بندی</td></tr>
-<tr><td align="right"><code dir="ltr">/api/interactive/* · /api/ai/*</code></td><td align="right">ابزارهای تعاملی و هوش مصنوعی</td></tr>
-<tr><td align="right"><code dir="ltr">/telegram/webhook</code></td><td align="right">دریافت رویدادهای ربات و دکمه‌ها از تلگرام</td></tr>
+<tr dir="rtl"><th dir="rtl" align="right">مسیر</th><th dir="rtl" align="right">نقش</th></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">GET /app</code></td><td dir="rtl" align="right">رابط مینی‌اپ؛ بوم، پیش‌نمایش و استودیوی ریچ</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">GET /rasa-tools-v2</code></td><td dir="rtl" align="right">ابزارهای اصلی رسا در محیط یکپارچهٔ مینی‌اپ</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/api/session</code><br /><code dir="ltr">/api/context</code></td><td dir="rtl" align="right">نشست و اطلاعات اولیهٔ حساب</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/api/render</code><br /><code dir="ltr">/api/publish</code></td><td dir="rtl" align="right">آماده‌سازی و انتشار پیام</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/api/media/upload</code><br /><code dir="ltr">/api/draft/*</code></td><td dir="rtl" align="right">آماده‌سازی رسانه و پیش‌نویس‌ها</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/api/channel/*</code><br /><code dir="ltr">/api/schedule/*</code></td><td dir="rtl" align="right">اتصال مقصد و مدیریت زمان‌بندی</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/api/interactive/*</code><br /><code dir="ltr">/api/ai/*</code></td><td dir="rtl" align="right">ابزارهای تعاملی و هوش مصنوعی</td></tr>
+<tr dir="rtl"><td dir="rtl" align="right"><code dir="ltr">/telegram/webhook</code></td><td dir="rtl" align="right">دریافت رویدادهای ربات و دکمه‌ها از تلگرام</td></tr>
 </table>
 
 ### 🔐 امنیت و داده‌ها
