@@ -725,7 +725,7 @@ body.hxo{overflow:hidden}
 .stp i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--s3);font-style:normal;font-weight:800;transition:.3s}
 .stp.on i{background:linear-gradient(135deg,var(--mint),var(--cy));color:var(--ink);box-shadow:0 0 14px color-mix(in srgb,var(--mint) 50%,transparent)}.stp.on{color:var(--tx)}.stp.done i{background:color-mix(in srgb,var(--mint) 25%,var(--s3));color:var(--mint)}
 .pbox{padding:18px}
-</style></head>
+</style><style>.table-live{background:#182532;border:1px solid var(--ln);border-radius:13px;overflow:hidden}.table-live .tbl{margin:0}.table-live .tbl table{table-layout:fixed}.table-live .tbl input{min-width:0;text-align:center;font-size:14px;padding:12px 24px 12px 8px}.table-live .tbl tr:first-child input{font-weight:700}.table-live .tcl{visibility:hidden}.table-live .tc:focus-within .tcl,.table-live .tc:hover .tcl{visibility:visible}.table-caption{text-align:center;font-weight:700;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;background:transparent!important}.table-settings{margin-top:10px}.table-settings summary{display:inline-block;cursor:pointer;color:var(--mu);font-size:12px;padding:8px 12px;border:1px solid var(--ln);border-radius:12px}.sladd{display:inline-flex;align-items:center;justify-content:center}</style></head>
 <body data-view="home" class="mn">
 
 <!-- ═══ Clean 60fps Canvas Motion-Graphic Intro ═══ -->
@@ -1416,6 +1416,7 @@ var sheetEl=$('#sheet');
 /* ── Canvas Rendering ── */
 function tblEd(rows,dt){return '<div class="tbl"><table>'+rows.map(function(r,ri){return '<tr>'+r.map(function(c,ci){if(cellIsBtn(c))return '<td class="tc btd"><span class="tcb '+(c.style||'')+'">'+esc(lblPlain(c.label)||'دکمه')+'</span><button class="tce" type="button" data-act="cb" data-dt="'+dt+'" data-r="'+ri+'" data-c="'+ci+'">✎</button></td>';return '<td class="tc"><input data-dt="'+dt+'" data-r="'+ri+'" data-c="'+ci+'" value="'+qa(c)+'"><button class="tcl" type="button" data-act="cb" data-dt="'+dt+'" data-r="'+ri+'" data-c="'+ci+'" title="دکمه داخل خانه">🔗</button></td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
 function tblBar(b,dt){var o=(dt?b.dopts:b.opts)||{};return '<div class="mini tbar"><button type="button" data-act="topt" data-v="bordered" data-dt="'+dt+'" class="'+(o.bordered===false?'':'on')+'">کادربندی</button><button type="button" data-act="topt" data-v="striped" data-dt="'+dt+'" class="'+(o.striped?'on':'')+'">راه‌راه</button><button type="button" data-act="topt" data-v="compact" data-dt="'+dt+'" class="'+(o.compact===false?'':'on')+'">فشرده</button><span class="tb-sep"></span><button type="button" data-act="tr+" data-dt="'+dt+'">+ ردیف</button><button type="button" data-act="tc+" data-dt="'+dt+'">+ ستون</button><button type="button" data-act="tr-" data-dt="'+dt+'">− ردیف</button><button type="button" data-act="tc-" data-dt="'+dt+'">− ستون</button></div>'}
+var TABLE_SETTINGS={};
 function bodyHtml(b){
   switch(b.type){
     case'heading':
@@ -1445,7 +1446,7 @@ function bodyHtml(b){
       return '<div class="row" style="gap:6px"><input class="in grow" data-f="s" value="'+qa(b.s)+'" placeholder="عنوان بخش بازشونده"><button type="button" class="chip'+(b.open?' on':'')+'" data-act="dopen">'+(b.open?'باز پیش‌فرض':'بسته')+'</button></div>'+
         (b.dtbl?tblEd(b.dtbl,'dt')+tblBar(b,'dt'):'<textarea class="ta" data-f="t" rows="2" placeholder="محتوای پنهان…">'+esc(b.t)+'</textarea>');
     case'table':
-      return '<div class="row" style="margin-bottom:6px;gap:6px"><input class="in grow" data-f="cap" value="'+qa(b.cap||'')+'" placeholder="عنوان جدول (caption اختیاری)"><select class="fld" data-f="align" style="width:auto;padding:4px 8px;font-size:11.5px"><option value="">چینش خودکار</option><option value="right"'+(b.align==='right'?' selected':'')+'>راست</option><option value="center"'+(b.align==='center'?' selected':'')+'>وسط</option><option value="left"'+(b.align==='left'?' selected':'')+'>چپ</option></select></div>'+tblEd(b.rows,'')+tblBar(b,'')+'<div class="fz-foot-note">نکته: با <code>&lt;</code> (ادغام افقی) و <code>^</code> (ادغام عمودی) سلول‌ها را ادغام کن.</div>';
+      return '<div class="table-live"><input class="in table-caption" data-f="cap" value="'+qa(b.cap||'')+'" placeholder="عنوان جدول (اختیاری)">'+tblEd(b.rows,'')+'</div><details class="table-settings" data-table-settings="'+b.id+'" '+(TABLE_SETTINGS[b.id]?'open':'')+'><summary>⚙ تنظیمات جدول</summary><div class="row" style="margin:8px 0"><select class="fld" data-f="align" style="width:auto;padding:4px 8px;font-size:12px"><option value="">چینش خودکار</option><option value="right"'+(b.align==='right'?' selected':'')+'>راست</option><option value="center"'+(b.align==='center'?' selected':'')+'>وسط</option><option value="left"'+(b.align==='left'?' selected':'')+'>چپ</option></select></div>'+tblBar(b,'')+'<div class="fz-foot-note">برای ادغام افقی از &lt; و برای ادغام عمودی از ^ در سلول استفاده کن. دکمهٔ لینک هنگام لمس سلول ظاهر می‌شود.</div>'+renderBlkPvHtml(b)+'</details>';
     case'sep':return '<hr class="sp">';
     case'media':
       var mks=[['photo','عکس'],['video','ویدیو'],['animation','گیف'],['audio','آهنگ'],['voice','ویس'],['document','فایل']];
@@ -1453,7 +1454,7 @@ function bodyHtml(b){
         '<label class="btn" style="display:block;margin:6px 0;text-align:center">انتخاب فایل از دستگاه<input type="file" data-block-file class="hide" accept="image/*,video/*,audio/*,.pdf,.txt,.zip"></label><input class="in" data-f="name" value="'+qa(b.name||'')+'" placeholder="نام یا توضیح فایل"><input class="in" data-f="url" dir="ltr" value="'+qa(b.url||'')+'" placeholder="https://..."><input class="in" data-f="t" value="'+qa(b.t||'')+'" placeholder="کپشن (اختیاری)">';
     case'slides':
       return '<div class="mini" style="margin:0 0 6px"><button type="button" data-act="slmd" data-v="slideshow" class="'+(b.mode!=='collage'?'on':'')+'">اسلایدشو</button><button type="button" data-act="slmd" data-v="collage" class="'+(b.mode==='collage'?'on':'')+'">کلاژ ۲×۲</button></div>'+
-        '<div class="slgrid">'+(b.items||[]).map(function(m,i){return '<span class="slchip">🖼 '+dg(i+1)+'<button type="button" data-act="sldel" data-i="'+i+'">×</button></span>'}).join('')+'<button type="button" class="sladd" data-act="sladd">+ افزودن لینک عکس</button></div><input class="in" data-f="t" value="'+qa(b.t||'')+'" placeholder="کپشن">';
+        '<div class="slgrid">'+(b.items||[]).map(function(m,i){return '<span class="slchip">🖼 '+dg(i+1)+'<button type="button" data-act="sldel" data-i="'+i+'" aria-label="حذف عکس">×</button></span>'}).join('')+'<label class="sladd" style="cursor:pointer">+ انتخاب عکس از گالری<input type="file" accept="image/*" multiple data-slides-file class="hide"></label></div><input class="in" data-f="t" value="'+qa(b.t||'')+'" placeholder="کپشن">';
     case'map':
       return '<div class="mini" style="margin:0 0 6px">'+CITIES.map(function(ct){return '<button type="button" data-act="mcity" data-lat="'+ct[1]+'" data-lng="'+ct[2]+'">📍 '+ct[0]+'</button>'}).join('')+'</div>'+
         '<input class="in" data-f="t" value="'+qa(b.t||'')+'" placeholder="توضیح نقشه"><div class="row" style="margin-top:4px"><input class="in grow" data-f="lat" dir="ltr" value="'+qa(b.lat||'')+'" placeholder="lat"><input class="in grow" data-f="long" dir="ltr" value="'+qa(b.long||'')+'" placeholder="long"></div>';
@@ -1465,7 +1466,7 @@ function blkHtml(b){
   var pvOn=isPvOn(b.id);
   return '<article class="blk'+(D.active===b.id?' on':'')+'" data-id="'+b.id+'" data-t="'+b.type+'"><div class="bh"><span class="bi">'+ic(b.rx?'spark':(ICN[b.type]||'text'),15)+'</span><b>'+(b.rx&&b.rx.l?esc(b.rx.l):(LBL[b.type]||b.type))+'</b>'+
     (['text','heading','quote','list','details','thinking','footer'].indexOf(b.type)>-1?'<button type="button" class="bem" data-act="emo">🔒 قفل موقت</button>':'')+
-    '<span class="grow"></span><span class="bctl"><button type="button" data-act="pv" class="'+(pvOn?'on':'')+'" title="پیش‌نمایش این بلوک">'+ic('eye',15)+'</button><button type="button" data-act="up" title="بالا">'+ic('up',15)+'</button><button type="button" data-act="dn" title="پایین">'+ic('down',15)+'</button><button type="button" data-act="dup" title="تکثیر">'+ic('copy',15)+'</button><button type="button" data-act="del" title="حذف">'+ic('trash',15)+'</button></span></div>'+bodyHtml(b)+renderBlkPvHtml(b)+'</article>';
+    '<span class="grow"></span><span class="bctl"><button type="button" data-act="pv" class="'+(pvOn?'on':'')+'" title="پیش‌نمایش این بلوک">'+ic('eye',15)+'</button><button type="button" data-act="up" title="بالا">'+ic('up',15)+'</button><button type="button" data-act="dn" title="پایین">'+ic('down',15)+'</button><button type="button" data-act="dup" title="تکثیر">'+ic('copy',15)+'</button><button type="button" data-act="del" title="حذف">'+ic('trash',15)+'</button></span></div>'+bodyHtml(b)+(b.type==='table'?'':renderBlkPvHtml(b))+'</article>';
 }
 function fit(t){t.style.height='auto';var h=t.scrollHeight;if(h)t.style.height=(h+4)+'px'}
 function renderCanvas(focusId){
@@ -1523,6 +1524,9 @@ slashEl.onclick=function(e){
 };
 
 var cv=$('#canvas');
+cv.addEventListener('toggle',function(e){if(e.target.matches('[data-table-settings]'))TABLE_SETTINGS[e.target.dataset.tableSettings]=e.target.open},true);
+cv.addEventListener('change',function(e){if(!e.target.matches('[data-slides-file]'))return;var el=e.target.closest('.blk'),b=el&&find(+el.dataset.id);if(!b)return;var files=Array.from(e.target.files||[]),bad=files.find(function(f){return !f.type.startsWith('image/')||f.size>20*1024*1024});if(bad){toast('فقط عکس تا حجم ۲۰ مگابایت انتخاب کن');e.target.value='';return}if((b.items||[]).length+files.length>(b.mode==='collage'?4:10)){toast(b.mode==='collage'?'کلاژ ۲×۲ حداکثر ۴ عکس دارد':'حداکثر ۱۰ عکس در هر اسلایدشو');e.target.value='';return}files.forEach(function(f){b.items.push({url:URL.createObjectURL(f),name:f.name})});if(files.length){touch();renderCanvas();toast(dg(files.length)+' عکس اضافه شد')}},true);
+
 cv.addEventListener('input',function(e){
   var t=e.target,a=t.closest('.blk');if(!a)return;var b=find(+a.dataset.id);if(!b)return;
   if(t.dataset.f){
@@ -1558,7 +1562,7 @@ cv.addEventListener('click',function(e){
   else if(act==='lm'){b.lm=ac.dataset.v;b.ord=(b.lm==='ol');touch();renderCanvas(b.id)}
   else if(act==='dopen'){b.open=!b.open;touch();renderCanvas()}
   else if(act==='mknd'){b.kind=ac.dataset.v;touch();renderCanvas()}
-  else if(act==='slmd'){b.mode=ac.dataset.v;touch();renderCanvas()}
+  else if(act==='slmd'){if(ac.dataset.v==='collage'&&(b.items||[]).length>4){toast('برای کلاژ ۲×۲ ابتدا تعداد عکس‌ها را به ۴ برسان');return}b.mode=ac.dataset.v;touch();renderCanvas()}
   else if(act==='mcity'){b.lat=ac.dataset.lat;b.long=ac.dataset.lng;touch();renderCanvas()}
   else if(act==='up'||act==='dn'){var j=i+(act==='up'?-1:1);if(j<0||j>=D.blocks.length)return;D.blocks.splice(j,0,D.blocks.splice(i,1)[0]);touch();renderCanvas()}
   else if(act==='dup'){var cp=JSON.parse(JSON.stringify(b));cp.id=++uid;D.blocks.splice(i+1,0,cp);D.active=cp.id;touch();renderCanvas()}
@@ -1571,7 +1575,6 @@ cv.addEventListener('click',function(e){
   else if(act==='tr+'||act==='tc+'||act==='tr-'||act==='tc-'){var rw=ac.dataset.dt?b.dtbl:b.rows;if(!rw)return;if(act==='tr+')rw.push(rw[0].map(function(){return ''}));else if(act==='tc+')rw.forEach(function(r,k){r.push(k?'':'ستون')});else if(act==='tr-'){if(rw.length>2)rw.pop()}else if(rw[0].length>1)rw.forEach(function(r){r.pop()});touch();renderCanvas()}
   else if(act==='topt'){var oo=ac.dataset.dt?(b.dopts=b.dopts||{}):(b.opts=b.opts||{});var vk=ac.dataset.v;oo[vk]=oo[vk]===false?true:!oo[vk];touch();renderCanvas()}
   else if(act==='cb'){openCellBtn(b.id,ac.dataset.dt?1:0,+ac.dataset.r,+ac.dataset.c)}
-  else if(act==='sladd'){var u=prompt('لینک https:// عکس:','https://telegram.org/img/t_logo.png');if(u){b.items.push({url:u,name:'عکس'});touch();renderCanvas()}}
   else if(act==='sldel'){b.items.splice(+ac.dataset.i,1);touch();renderCanvas()}
   else if(act==='al'){b.align=ac.dataset.v;touch();renderCanvas()}
   else if(act==='ar'){b.rows.push([]);touch();renderCanvas()}
